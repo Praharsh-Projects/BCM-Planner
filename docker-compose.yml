@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: bcm_planner
+      POSTGRES_USER: bcm_user
+      POSTGRES_PASSWORD: bcm_pass
+    ports:
+      - "5433:5432"
+    volumes:
+      - bcm_pg_data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg2://bcm_user:bcm_pass@db:5432/bcm_planner
+      JWT_SECRET_KEY: change-this-secret
+      JWT_EXPIRE_MINUTES: 120
+      BACKEND_CORS_ORIGINS: http://localhost:5175
+    ports:
+      - "8002:8002"
+    depends_on:
+      - db
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    environment:
+      VITE_API_BASE_URL: http://localhost:8002
+    ports:
+      - "5175:5175"
+    depends_on:
+      - backend
+
+volumes:
+  bcm_pg_data:
