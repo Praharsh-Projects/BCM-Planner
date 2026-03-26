@@ -84,15 +84,4 @@ pip install -r requirements.txt
 cd tests && PYTHONPATH=.. pytest -q
 ```
 
-## Resume Bullets
 
-- Built a web-based Business Continuity Management System in Python and React, modeling critical asset dependencies, conducting Business Impact Analysis, and auto-generating ISO 22301-aligned recovery plan PDFs.
-- Implemented disruption scenario impact scoring and exercise logging modules to support resilience testing and tabletop documentation.
-- Designed a FastAPI backend with PostgreSQL-ready storage, JWT access controls, and continuity dashboarding for RTO/RPO tracking.
-
-## Interview Talking Points
-
-- How ISO 22301 program lifecycle maps to tooling modules (BIA, plan lifecycle, exercise logs)
-- Why dependency mapping must precede recovery planning and testing
-- Practical methods for setting and validating RTO/RPO by business service tier
-- Difference between tabletop exercises and technical disaster recovery tests
